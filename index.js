@@ -1,50 +1,87 @@
 const http = require("http");
-const fs = require('fs');
+const fs = require("fs");
+
+const PORT = 5500;
 
 const server = http.createServer((req, res) => {
 
-    let log = `${new Date().toLocaleString()} New Request Received......URL : ${req.url}\n`;
+    let log = `${new Date().toLocaleString()} - New Request Received | URL: ${req.url}\n`;
 
+    fs.appendFile("log.txt", log, (err) => {
+        if (err) console.log(err);
+    });
 
-    if (req.url === "/") {
-        fs.appendFile("./req.txt", log, (err) => {
-            if(err){
-                console.log(err);
-            }
-        })
-
-        res.write("<h1>Welcome to Home Page....</h1>");
-        res.end();
+    switch (req.url) {
+        case '/home':
+            fs.readFile("home.txt", "utf-8", (err, data) => {
+                if (err) {
+                    res.end("Error reading home.txt");
+                } else {
+                    res.end(data);
+                }
+            });
+            break;
+        case '/about':
+            fs.readFile("about.txt", "utf-8", (err, data) => {
+                if (err) {
+                    res.end("Error reading about.txt");
+                } else {
+                    res.end(data);
+                }
+            })
+            break;
+        case '/skills':
+            fs.readFile("skills.txt", "utf-8", (err, data) => {
+                if (err) {
+                    res.end("Error reading contact.txt");
+                } else {
+                    res.end(data);
+                }
+            });
+            break;
+        default:
+            res.writeHead(404, { "Content-Type": "text/html" });
+            res.end("<h1>404 Page Not Found</h1>");
+            break;
     }
 
-    else if (req.url === "/about") {
-        fs.appendFile("./req.txt", log, (err) => {
-            if(err){
-                console.log(err);
-            }
-        })
+    // if (req.url === "/") {
+    //     fs.readFile("home.txt", "utf-8", (err, data) => {
+    //         if (err) {
+    //             res.end("Error reading home.txt");
+    //         } else {
+    //             res.end(data);
+    //         }
+    //     });
+    // }
 
-        res.write("<h1>Welcome to about Page....</h1>");
-        res.end();
-    }
+    // else if (req.url === "/about") {
+    //     fs.readFile("about.txt", "utf-8", (err, data) => {
+    //         if (err) {
+    //             res.end("Error reading about.txt");
+    //         } else {
+    //             res.end(data);
+    //         }
+    //     });
+    // }
 
-    else if (req.url === "/contact") {
-        fs.appendFile("./req.txt", log, (err) => {
-            if(err){
-                console.log(err);
-            }
-        })
+    // else if (req.url === "/skills") {
+    //     fs.readFile("skills.txt", "utf-8", (err, data) => {
+    //         if (err) {
+    //             res.end("Error reading contact.txt");
+    //         } else {
+    //             res.end(data);
+    //         }
+    //     });
+    // }
 
-        res.write("<h1>Welcome to contact Page....</h1>");
-        res.end();
-    }
-
-    else {
-        res.write("<h1>404 not found </h1>");
-        res.end("404 Page Not Found");
-    }
+    // else {
+    //     res.writeHead(404, { "Content-Type": "text/html" });
+    //     res.end("<h1>404 Page Not Found</h1>");
+    // }
 });
 
-server.listen(5000, () => {
-    console.log("Server started on port 8000");
+server.listen(PORT, () => {
+    console.log("Server started on port 5500");
+    console.log(`Click Here: http://localhost:${PORT}`);
 });

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            text-decoration: none;
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>About Me</h1>
+
+        <p>
+            Hello! My name is Harshal. I am a full stack developer who enjoys creating
+            clean, responsive, and user-friendly web applications. I love working with
+            technologies like HTML, CSS, JavaScript, React, and Node.js.
+        </p>
+
+        <p>
+            I have built several projects such as Employee Management System, Course
+            Management System, Add to Cart Project, To-Do List, and more. I enjoy learning
+            new concepts and improving my development skills every day.
+        </p>
+
+        <p>
+            My goal is to become a highly skilled full stack developer and work on real-world
+            impactful projects.
+        </p>
+        <br>
+        <br>
+
+        <a class="btn" href="/">Home</a>
+        <a class="btn" href="/skills">Skills</a>
+    </div>
+</body>
+
+</html>
